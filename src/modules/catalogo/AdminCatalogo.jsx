@@ -69,17 +69,21 @@ const AdminCatalogo = ({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-bold text-cafe-tostado uppercase mb-1">Precio por 1/4 kg</label>
+          <label className="block text-xs font-bold text-cafe-tostado uppercase mb-1">Precio por 1/4 kg (S/)</label>
           <div className="flex items-center gap-2">
-            <span className="text-cafe-tostado">S/</span>
+            <span className="text-cafe-tostado font-semibold">S/</span>
             <input 
-              type="text" 
-              disabled 
-              className="w-full border p-3 rounded-sm bg-cafe-arena/50 outline-none text-cafe-tostado font-bold" 
-              value="18.00"
+              type="number" 
+              step="0.01"
+              min="0"
+              required
+              className="w-full bg-cafe-crema border border-cafe-espresso/15 p-3 rounded-sm focus:ring-2 focus:ring-cafe-hoja outline-none" 
+              value={nuevoProducto.precioReferencial}
+              onChange={e => setNuevoProducto({...nuevoProducto, precioReferencial: e.target.value})}
+              placeholder="18.00"
             />
           </div>
-          <p className="text-xs text-cafe-tostado/60 mt-1">Precio fijo: S/ 72 por kg</p>
+          <p className="text-xs text-cafe-tostado/60 mt-1">Precio base recomendado: S/ 18 por 1/4 kg (S/ 72 por kg)</p>
         </div>
         <div>
           <label className="block text-xs font-bold text-cafe-tostado uppercase mb-1">Tipo</label>
@@ -123,8 +127,8 @@ const AdminCatalogo = ({
               </div></td>
               <td className="p-4 text-sm text-cafe-tostado">{prod.tipo} - {prod.presentacion}</td>
               <td className="p-4 text-cafe-tostado">
-                <div className="font-bold">S/ 18 / 1/4 kg</div>
-                <div className="text-xs text-cafe-tostado/70">S/ 72 / kg</div>
+                <div className="font-bold">S/ {parseFloat(prod.precioReferencial || 18).toFixed(2)} / 1/4 kg</div>
+                <div className="text-xs text-cafe-tostado/70">S/ {(parseFloat(prod.precioReferencial || 18) * 4).toFixed(2)} / kg</div>
               </td>
               <td className="p-4"><div className="flex justify-center gap-2">
                 <button onClick={() => editarProducto(prod)} className="px-4 py-1 text-xs font-bold rounded-full bg-cafe-arena text-cafe-tostado">Editar</button>

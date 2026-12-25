@@ -62,7 +62,8 @@ export const useSolicitudPedido = (userData, { productos: catalogo, cargando: ca
 
   const calcularTotal = () => {
     return carrito.reduce((sum, item) => {
-      const precioTotal = (item.cantidad / 0.25) * 18; // cantidad en kg, precio S/ 18 por 1/4 kg
+      const precioUnitario = parseFloat(item.precioReferencial) || 18;
+      const precioTotal = (item.cantidad / 0.25) * precioUnitario;
       return sum + precioTotal;
     }, 0);
   };

@@ -8,9 +8,11 @@ export const VARIEDADES_PARA_PEDIDO = ['Especial El Gosque', 'Gourmet', 'Geisha'
 
 const describirCatalogo = (catalogo) => {
   if (catalogo.length === 0) return 'No hay productos disponibles en este momento.';
-  return catalogo.map(p =>
-    `- ${p.nombre} | productoId (uso interno, nunca lo muestres): ${p.id} | Tipo: ${p.tipo} | Presentaciones: ${presentacionesDisponibles(p).join(' o ')} | Precio: S/ 18 por 1/4 kg (0.25 kg) = S/ 72 por kilogramo | ${p.descripcion || ''}`
-  ).join('\n');
+  return catalogo.map(p => {
+    const precioUnitario = parseFloat(p.precioReferencial) || 18;
+    const precioPorKg = precioUnitario * 4;
+    return `- ${p.nombre} | productoId (uso interno, nunca lo muestres): ${p.id} | Tipo: ${p.tipo} | Presentaciones: ${presentacionesDisponibles(p).join(' o ')} | Precio: S/ ${precioUnitario.toFixed(2)} por 1/4 kg (0.25 kg) = S/ ${precioPorKg.toFixed(2)} por kilogramo | ${p.descripcion || ''}`;
+  }).join('\n');
 };
 
 // Variedades a ofrecer al iniciar un pedido; si ninguna está en el catálogo, todas las del catálogo

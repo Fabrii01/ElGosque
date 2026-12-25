@@ -48,7 +48,7 @@ const CatalogoProductos = ({ productos, cargando, onAgregar }) => (
                     <h3 className="font-titulo text-xl text-cafe-espresso leading-tight">{producto.nombre}</h3>
                     <div className="text-right shrink-0">
                       <p className="text-xs text-cafe-tostado uppercase mb-0.5">Precio</p>
-                      <p className="font-titulo text-lg text-cafe-cereza tabular-nums">S/ 18</p>
+                      <p className="font-titulo text-lg text-cafe-cereza tabular-nums">S/ {parseFloat(producto.precioReferencial || 18).toFixed(2)}</p>
                       <p className="text-[10px] text-cafe-tostado/70">por 1/4 kg</p>
                     </div>
                   </div>

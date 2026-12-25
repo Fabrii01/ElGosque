@@ -1,28 +1,25 @@
 import { presentacionesDisponibles } from './solicitud';
 
-// Precio base por 1/4 kg (0.25 kg)
-const PRECIO_CUARTO_KG = 18;
-const INCREMENTO_KG = 0.25;
-
 // Modal para elegir presentación y cantidad antes de agregar al pedido
 // Ahora el mínimo es 1/4 kg con incrementos de 1/4 kg
 const ConfiguradorProducto = ({ productoConfig, setProductoConfig, onSubmit }) => {
-  const cantidadKg = productoConfig.cantidad || INCREMENTO_KG;
-  const precioUnitario = PRECIO_CUARTO_KG;
+  const cantidadKg = productoConfig.cantidad || 0.25;
+  const INCREMENTO_KG = 0.25;
+  const precioUnitario = parseFloat(productoConfig.precioReferencial) || 18;
   const precioTotal = (cantidadKg / INCREMENTO_KG) * precioUnitario;
 
   const incrementar = () => {
     setProductoConfig({
       ...productoConfig, 
-      cantidad: cantidadKg + INCREMENTO_KG
+      cantidad: cantidadKg + 0.25
     });
   };
 
   const decrementar = () => {
-    if (cantidadKg > INCREMENTO_KG) {
+    if (cantidadKg > 0.25) {
       setProductoConfig({
         ...productoConfig, 
-        cantidad: cantidadKg - INCREMENTO_KG
+        cantidad: cantidadKg - 0.25
       });
     }
   };
@@ -46,7 +43,7 @@ const ConfiguradorProducto = ({ productoConfig, setProductoConfig, onSubmit }) =
               <button 
                 type="button"
                 onClick={decrementar}
-                disabled={cantidadKg <= INCREMENTO_KG}
+                disabled={cantidadKg <= 0.25}
                 className="w-12 h-12 bg-cafe-hoja text-white text-2xl font-bold rounded-sm disabled:bg-cafe-kraft disabled:cursor-not-allowed hover:bg-cafe-selva transition-colors flex items-center justify-center"
               >
                 &minus;

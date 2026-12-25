@@ -39,7 +39,8 @@ const CarritoPedido = ({
           <>
             <div className="space-y-4 mb-8">
               {carrito.map((item, idx) => {
-                const precioTotal = (item.cantidad / 0.25) * 18; // cantidad en kg, S/ 18 por 1/4 kg
+                const precioUnitario = parseFloat(item.precioReferencial) || 18;
+                const precioTotal = (item.cantidad / 0.25) * precioUnitario;
                 return (
                   <div key={idx} className="flex justify-between items-center bg-cafe-crema p-4 rounded-sm border border-cafe-espresso/10">
                     <div>

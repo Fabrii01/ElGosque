@@ -1,7 +1,6 @@
 // Construcción de solicitudes de pedido, compartida por el carrito y el asistente IA (REQ-F05)
 
-// Precio base: S/ 18 por 1/4 kg (0.25 kg) = S/ 72 por kg
-export const PRECIO_CUARTO_KG = 18;
+// Incremento mínimo
 export const CUARTO_KG = 0.25;
 
 // El café verde solo se vende en grano
@@ -13,21 +12,22 @@ export const ajustarPresentacion = (producto) => {
   return disponibles.includes(producto.presentacion) ? producto : { ...producto, presentacion: disponibles[0] };
 };
 
-// Calcula el precio según la cantidad en kg (mínimo 1/4 kg, incrementos de 1/4 kg)
-export const calcularPrecioTotal = (cantidadKg) => {
+// Calcula el precio según la cantidad en kg y el precio por 1/4 kg del producto
+export const calcularPrecioTotal = (cantidadKg, precioCuartoKg) => {
   const cuartos = cantidadKg / CUARTO_KG;
-  return cuartos * PRECIO_CUARTO_KG;
+  return cuartos * precioCuartoKg;
 };
 
 // El precio se calcula en base a la cantidad en kg (cantidad = kg, no unidades)
 export const crearItemSolicitud = (producto, cantidadKg, presentacion) => {
-  const precioTotal = calcularPrecioTotal(cantidadKg);
+  const precioUnitario = parseFloat(producto.precioReferencial) || 18;
+  const precioTotal = calcularPrecioTotal(cantidadKg, precioUnitario);
   return {
     nombre: producto.nombre,
     cantidad: cantidadKg,
     peso: `${cantidadKg} kg`,
     presentacion,
-    precioUnitario: PRECIO_CUARTO_KG, // Precio por 1/4 kg
+    precioUnitario,
     subtotal: precioTotal,
   };
 };
