@@ -14,7 +14,7 @@ const ProductosAcordados = ({ productos, setProductos, editable }) => {
       <div className="overflow-x-auto">
         <table className="w-full text-sm min-w-[480px]">
           <thead className="text-[10px] uppercase text-cafe-tostado/70 font-bold">
-            <tr><th className="text-left pb-2">Producto</th><th className="text-right pb-2 w-24">Cantidad</th><th className="text-right pb-2 w-32">Precio unit. (S/)</th><th className="text-right pb-2 w-28">Subtotal</th></tr>
+            <tr><th className="text-left pb-2">Producto</th><th className="text-right pb-2 w-24">Cantidad (kg)</th><th className="text-right pb-2 w-32">Precio unit. (S/)</th><th className="text-right pb-2 w-28">Subtotal</th></tr>
           </thead>
           <tbody>
             {productos.map((p, i) => (
@@ -25,8 +25,8 @@ const ProductosAcordados = ({ productos, setProductos, editable }) => {
                 </td>
                 <td className="py-2 text-right">
                   {editable
-                    ? <input type="number" min="1" step="1" required aria-label={`Cantidad de ${p.nombre}`} className="w-20 bg-cafe-leche border border-cafe-espresso/25 p-1.5 rounded-lg text-right" value={p.cantidad} onChange={e => actualizar(i, 'cantidad', e.target.value)} />
-                    : <span className="tabular-nums">{p.cantidad}</span>}
+                    ? <input type="number" min="0.25" step="0.25" required aria-label={`Cantidad de ${p.nombre} (kg)`} className="w-20 bg-cafe-leche border border-cafe-espresso/25 p-1.5 rounded-lg text-right" value={p.cantidad} onChange={e => actualizar(i, 'cantidad', e.target.value)} />
+                    : <span className="tabular-nums">{p.cantidad} kg</span>}
                 </td>
                 <td className="py-2 text-right">
                   {editable

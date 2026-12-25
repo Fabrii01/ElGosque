@@ -3,7 +3,7 @@ import { obtenerProductos, crearProducto, actualizarProducto, cambiarEstadoProdu
 import { comprimirImagen } from '../../shared/utils/imagenes';
 import { ajustarPresentacion } from '../solicitud-pedido/solicitud';
 
-const estadoInicialProducto = { nombre: 'Gourmet', descripcion: '', tipo: 'Tostado', presentacion: 'En grano', peso: '1 kg', precioReferencial: '' };
+const estadoInicialProducto = { nombre: 'Gourmet', descripcion: '', tipo: 'Tostado', presentacion: 'En grano', peso: 'Variable por pedido', precioReferencial: '18' };
 
 // Estado y acciones del CRUD de catálogo del panel admin; carga cuando habilitado = true
 export const useCatalogoAdmin = (habilitado) => {
@@ -29,7 +29,8 @@ export const useCatalogoAdmin = (habilitado) => {
       // Se redimensiona y comprime en el navegador (fotos de celular de varios MB funcionan)
       if (imagenArchivo) urlImagen = await comprimirImagen(imagenArchivo, { maxLado: 900 });
       // El café verde solo se vende en grano (también al editar un producto guardado antes como "Molido")
-      const datosFinales = { ...ajustarPresentacion(nuevoProducto), imagenUrl: urlImagen };
+      // El precio siempre es 18 (por 1/4 kg) y el peso es descriptivo
+      const datosFinales = { ...ajustarPresentacion(nuevoProducto), imagenUrl: urlImagen, precioReferencial: '18', peso: 'Variable por pedido' };
       if (idEdicion) { await actualizarProducto(idEdicion, datosFinales); setIdEdicion(null); }
       else { await crearProducto(datosFinales); }
       setNuevoProducto(estadoInicialProducto); setImagenArchivo(null); cargarProductos();

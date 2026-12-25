@@ -45,14 +45,21 @@ export const construirSolicitudIA = (jsonSolicitud, { userData, catalogo }) => {
     if (!producto) throw new Error('Uno de los productos no está en el catálogo.');
 
     const cantidad = Number(item.cantidad);
-    if (!Number.isInteger(cantidad) || cantidad < 1) throw new Error(`La cantidad de ${producto.nombre} no es válida.`);
+    if (!Number.isFinite(cantidad) || cantidad < 0.25) throw new Error(`La cantidad de ${producto.nombre} debe ser al menos 1/4 kg (0.25 kg).`);
+    
+    // Validar que la cantidad sea múltiplo de 0.25 kg
+    const cuartos = Math.round(cantidad / 0.25);
+    const cantidadAjustada = cuartos * 0.25;
+    if (Math.abs(cantidad - cantidadAjustada) > 0.01) {
+      throw new Error(`La cantidad de ${producto.nombre} debe ser múltiplo de 1/4 kg (0.25 kg).`);
+    }
 
     // Si la IA pide una presentación no permitida se usa la del producto, solo si es válida para su tipo
     // (el catálogo podría tener un café verde guardado como "Molido")
     const disponibles = presentacionesDisponibles(producto);
     const presentacion = [item.presentacion, producto.presentacion].find(p => disponibles.includes(p)) || disponibles[0];
-    // El peso es fijo por producto: el precio referencial corresponde a ese peso
-    return crearItemSolicitud(producto, cantidad, presentacion, producto.peso);
+    
+    return crearItemSolicitud(producto, cantidadAjustada, presentacion);
   });
 
   return crearSolicitud({

@@ -1,7 +1,6 @@
 import Revelar from '../../shared/components/Revelar';
 import EtiquetaSeccion from '../../shared/components/portal/EtiquetaSeccion';
 import { IlustracionSaco } from '../../shared/components/portal/Ilustraciones';
-import { formatearSoles } from '../../shared/utils/formato';
 
 const CHIP_TIPO = { Verde: 'bg-cafe-hoja', Tostado: 'bg-cafe-tostado' };
 
@@ -47,13 +46,19 @@ const CatalogoProductos = ({ productos, cargando, onAgregar }) => (
                 <div className="pt-5 px-1 pb-1 flex-1 flex flex-col">
                   <div className="flex justify-between items-start gap-4 pb-4 border-b border-cafe-espresso/15">
                     <h3 className="font-titulo text-xl text-cafe-espresso leading-tight">{producto.nombre}</h3>
-                    <p className="text-right shrink-0">
-                      <span className="block font-titulo text-lg text-cafe-cereza tabular-nums">{formatearSoles(producto.precioReferencial)}</span>
-                    </p>
+                    <div className="text-right shrink-0">
+                      <p className="text-xs text-cafe-tostado uppercase mb-0.5">Precio</p>
+                      <p className="font-titulo text-lg text-cafe-cereza tabular-nums">S/ 18</p>
+                      <p className="text-[10px] text-cafe-tostado/70">por 1/4 kg</p>
+                    </div>
                   </div>
                   <dl className="grid grid-cols-2 gap-y-1.5 text-sm mt-4">
-                    <dt className="text-cafe-tostado">Presentación</dt><dd className="text-right text-cafe-espresso">{producto.presentacion}</dd>
-                    <dt className="text-cafe-tostado">Peso</dt><dd className="text-right text-cafe-espresso">{producto.peso}</dd>
+                    <dt className="text-cafe-tostado">Presentación</dt>
+                    <dd className="text-right text-cafe-espresso">
+                      {producto.tipo === 'Verde' ? 'En grano' : 'En grano o Molido'}
+                    </dd>
+                    <dt className="text-cafe-tostado">Peso</dt>
+                    <dd className="text-right text-cafe-espresso">desde 1/4 kg</dd>
                   </dl>
                   {producto.descripcion && <p className="mt-3 text-sm text-cafe-tostado leading-relaxed line-clamp-3">{producto.descripcion}</p>}
                   {/* Sin onAgregar (rol admin) no se muestra el botón de pedido */}

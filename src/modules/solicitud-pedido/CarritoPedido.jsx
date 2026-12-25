@@ -38,18 +38,21 @@ const CarritoPedido = ({
         ) : (
           <>
             <div className="space-y-4 mb-8">
-              {carrito.map((item, idx) => (
-                <div key={idx} className="flex justify-between items-center bg-cafe-crema p-4 rounded-sm border border-cafe-espresso/10">
-                  <div>
-                    <p className="font-bold text-cafe-espresso">{item.nombre}</p>
-                    <p className="text-xs text-cafe-tostado/80">{item.cantidad}x {item.presentacionElegida} ({item.pesoElegido})</p>
+              {carrito.map((item, idx) => {
+                const precioTotal = (item.cantidad / 0.25) * 18; // cantidad en kg, S/ 18 por 1/4 kg
+                return (
+                  <div key={idx} className="flex justify-between items-center bg-cafe-crema p-4 rounded-sm border border-cafe-espresso/10">
+                    <div>
+                      <p className="font-bold text-cafe-espresso">{item.nombre}</p>
+                      <p className="text-xs text-cafe-tostado/80">{item.cantidad} kg - {item.presentacionElegida}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-cafe-tostado">S/ {precioTotal.toFixed(2)}</p>
+                      <button type="button" onClick={() => eliminarDelCarrito(idx)} className="text-xs text-red-500 hover:underline">Eliminar</button>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <p className="font-bold text-cafe-tostado">S/ {(item.precioReferencial * item.cantidad).toFixed(2)}</p>
-                    <button onClick={() => eliminarDelCarrito(idx)} className="text-xs text-red-500 hover:underline">Eliminar</button>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <form id="form-pedido" onSubmit={procesarPedido} className="space-y-4 border-t pt-6">
