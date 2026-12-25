@@ -1,5 +1,8 @@
 // Construcción de solicitudes de pedido, compartida por el carrito y el asistente IA (REQ-F05)
 
+// Incremento mínimo
+export const CUARTO_KG = 0.25;
+
 // El café verde solo se vende en grano
 export const presentacionesDisponibles = (producto) => (producto.tipo === 'Verde' ? ['En grano'] : ['En grano', 'Molido']);
 
@@ -9,16 +12,23 @@ export const ajustarPresentacion = (producto) => {
   return disponibles.includes(producto.presentacion) ? producto : { ...producto, presentacion: disponibles[0] };
 };
 
-// El precio sale siempre del catálogo (precio referencial, RN-01)
-export const crearItemSolicitud = (producto, cantidad, presentacion, peso) => {
-  const precioUnitario = parseFloat(producto.precioReferencial) || 0;
+// Calcula el precio según la cantidad en kg y el precio por 1/4 kg del producto
+export const calcularPrecioTotal = (cantidadKg, precioCuartoKg) => {
+  const cuartos = cantidadKg / CUARTO_KG;
+  return cuartos * precioCuartoKg;
+};
+
+// El precio se calcula en base a la cantidad en kg (cantidad = kg, no unidades)
+export const crearItemSolicitud = (producto, cantidadKg, presentacion) => {
+  const precioUnitario = parseFloat(producto.precioReferencial) || 18;
+  const precioTotal = calcularPrecioTotal(cantidadKg, precioUnitario);
   return {
     nombre: producto.nombre,
-    cantidad,
-    peso,
+    cantidad: cantidadKg,
+    peso: `${cantidadKg} kg`,
     presentacion,
     precioUnitario,
-    subtotal: precioUnitario * cantidad,
+    subtotal: precioTotal,
   };
 };
 

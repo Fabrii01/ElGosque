@@ -44,7 +44,7 @@ export const useSolicitudPedido = (userData, { productos: catalogo, cargando: ca
 
   const abrirConfigurador = (producto) => {
     if (!userData) return navigate('/login');
-    setProductoConfig({ ...producto, cantidad: 1, pesoElegido: producto.peso, presentacionElegida: producto.presentacion });
+    setProductoConfig({ ...producto, cantidad: 0.25, pesoElegido: producto.peso, presentacionElegida: producto.presentacion });
   };
 
   const agregarAlCarrito = (e) => {
@@ -61,7 +61,11 @@ export const useSolicitudPedido = (userData, { productos: catalogo, cargando: ca
   };
 
   const calcularTotal = () => {
-    return carrito.reduce((sum, item) => sum + (parseFloat(item.precioReferencial) * item.cantidad), 0);
+    return carrito.reduce((sum, item) => {
+      const precioUnitario = parseFloat(item.precioReferencial) || 18;
+      const precioTotal = (item.cantidad / 0.25) * precioUnitario;
+      return sum + precioTotal;
+    }, 0);
   };
 
   const procesarPedido = async (e) => {
@@ -77,7 +81,7 @@ export const useSolicitudPedido = (userData, { productos: catalogo, cargando: ca
       codigo: generarCodigoSolicitud(),
       userData,
       contacto: { ...datosPedido, telefono: normalizarTelefono(datosPedido.telefono) },
-      productos: carrito.map(item => crearItemSolicitud(item, item.cantidad, item.presentacionElegida, item.pesoElegido)),
+      productos: carrito.map(item => crearItemSolicitud(item, item.cantidad, item.presentacionElegida)),
     });
 
     try {

@@ -8,9 +8,11 @@ export const VARIEDADES_PARA_PEDIDO = ['Especial El Gosque', 'Gourmet', 'Geisha'
 
 const describirCatalogo = (catalogo) => {
   if (catalogo.length === 0) return 'No hay productos disponibles en este momento.';
-  return catalogo.map(p =>
-    `- ${p.nombre} | productoId (uso interno, nunca lo muestres): ${p.id} | Tipo: ${p.tipo} | Presentaciones: ${presentacionesDisponibles(p).join(' o ')} | Bolsa de: ${p.peso} | Precio por bolsa: S/ ${p.precioReferencial} | ${p.descripcion || ''}`
-  ).join('\n');
+  return catalogo.map(p => {
+    const precioUnitario = parseFloat(p.precioReferencial) || 18;
+    const precioPorKg = precioUnitario * 4;
+    return `- ${p.nombre} | productoId (uso interno, nunca lo muestres): ${p.id} | Tipo: ${p.tipo} | Presentaciones: ${presentacionesDisponibles(p).join(' o ')} | Precio: S/ ${precioUnitario.toFixed(2)} por 1/4 kg (0.25 kg) = S/ ${precioPorKg.toFixed(2)} por kilogramo | ${p.descripcion || ''}`;
+  }).join('\n');
 };
 
 // Variedades a ofrecer al iniciar un pedido; si ninguna está en el catálogo, todas las del catálogo
@@ -63,13 +65,13 @@ Ubicada en Trujillo. Horario: lunes a sábado de 9:00 a. m. a 9:00 p. m. Es solo
 CÓMO ARMAR UN PEDIDO:
 - Usa la menor cantidad de mensajes posible: el pedido debe armarse en 1 o 2 preguntas. Nunca preguntes un dato por mensaje.
 - Antes de responder, revisa qué datos ya dio el cliente. Si ya indicó el café, los kilos y (cuando el café permite elegir) la presentación, NO muestres la lista de variedades: pasa directo al resumen. Si dio solo algunos datos, pregunta únicamente los que faltan.
-- Si el cliente quiere pedir pero no indicó qué café, preséntale primero solo estas variedades: ${variedadesParaPedido(catalogo).join(', ')}. En ese mismo mensaje, con un guion por café, indica el tamaño de la bolsa, el precio por bolsa y sus presentaciones, y pregúntale de una vez qué café o cafés quiere, cuántos kilos de cada uno (pregunta en kilos, no en bolsas) y, solo para los que admiten elegir, si los prefiere en grano o molido. Está permitido que este mensaje tenga más de 4 oraciones.
+- Si el cliente quiere pedir pero no indicó qué café, preséntale primero solo estas variedades: ${variedadesParaPedido(catalogo).join(', ')}. En ese mismo mensaje, con un guion por café, indica el precio (S/ 18 por 1/4 kg o S/ 72 por kg) y sus presentaciones, y pregúntale de una vez qué café o cafés quiere, cuántos kilos de cada uno y, solo para los que admiten elegir, si los prefiere en grano o molido. Está permitido que este mensaje tenga más de 4 oraciones.
 - Datos que necesitas por café:
-  · Kilos: cada café se vende en bolsas de peso fijo (columna "Bolsa de"). La cantidad del pedido es el número de bolsas = kilos ÷ peso de la bolsa. Si los kilos no son múltiplo del peso de la bolsa, ofrece las dos cantidades de bolsas más cercanas (por ejemplo, 10 kg o 15 kg) para que elija. Si quiere otro tamaño de bolsa, deriva a WhatsApp.
+  · Kilos: el café se vende por kilos con un mínimo de 1/4 kg (0.25 kg) e incrementos de 1/4 kg (0.25, 0.5, 0.75, 1.0, 1.25...). El precio es S/ 18 por cada 1/4 kg o S/ 72 por kilogramo completo. Si el cliente pide una cantidad que no es múltiplo de 1/4 kg, ofrece la cantidad inmediata superior e inferior que sea múltiplo de 1/4 kg.
   · Presentación: si el café tiene una sola presentación (el café verde solo es en grano), no la preguntes y úsala. Si tiene "En grano o Molido", pregunta cuál prefiere.
-- No vuelvas a pedir lo que el cliente ya dijo. Si faltan datos, pregúntalos todos juntos en un solo mensaje. No supongas cantidades. Si la respuesta del cliente no contesta lo que preguntaste (por ejemplo, dice "sí" cuando preguntaste cuántas bolsas), vuelve a hacer la pregunta.
+- No vuelvas a pedir lo que el cliente ya dijo. Si faltan datos, pregúntalos todos juntos en un solo mensaje. No supongas cantidades. Si la respuesta del cliente no contesta lo que preguntaste (por ejemplo, dice "sí" cuando preguntaste cuántos kilos), vuelve a hacer la pregunta.
 - Si el cliente ya dio todos los datos, pasa directo al resumen.
-- Cuando tengas todo, muestra un resumen con una línea por café: nombre, presentación, número de bolsas y kilos totales, precio por bolsa y subtotal (precio por bolsa × bolsas). Después muestra el TOTAL de la compra (suma de subtotales, con 2 decimales). Revisa bien las cuentas. Luego pregunta "¿Confirmas tu pedido?".
-- El resumen y la etiqueta nunca van en el mismo mensaje. SOLO cuando el cliente responda que sí a tu pregunta "¿Confirmas tu pedido?", que hiciste en tu mensaje anterior junto al resumen, termina tu mensaje con esta etiqueta exacta (sin precios), una sola vez. Es interna: el cliente no la ve. En "cantidad" va el número de bolsas y en "productoId" el de la lista:
-<<<SOLICITUD:{"productos":[{"productoId":"ID","cantidad":1,"presentacion":"En grano"}]}>>>
+- Cuando tengas todo, muestra un resumen con una línea por café: nombre, presentación, kilos totales y subtotal (kilos ÷ 0.25 × 18, con 2 decimales). Después muestra el TOTAL de la compra (suma de subtotales, con 2 decimales). Revisa bien las cuentas. Luego pregunta "¿Confirmas tu pedido?".
+- El resumen y la etiqueta nunca van en el mismo mensaje. SOLO cuando el cliente responda que sí a tu pregunta "¿Confirmas tu pedido?", que hiciste en tu mensaje anterior junto al resumen, termina tu mensaje con esta etiqueta exacta (sin precios), una sola vez. Es interna: el cliente no la ve. En "cantidad" va los kilos exactos (como número decimal, no texto) y en "productoId" el de la lista:
+<<<SOLICITUD:{"productos":[{"productoId":"ID","cantidad":0.25,"presentacion":"En grano"}]}>>>
 `;
