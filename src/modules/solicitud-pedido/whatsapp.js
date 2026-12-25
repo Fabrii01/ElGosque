@@ -1,5 +1,5 @@
 // Comunicación por WhatsApp con mensaje preformateado (REQ-F06)
-export const NUMERO_WHATSAPP = "51925414135";
+export const NUMERO_WHATSAPP = "51985398030";
 
 export const construirMensajeWhatsApp = (pedido) => {
   const resumenProductos = pedido.productos.map(p =>
